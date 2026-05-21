@@ -1,0 +1,783 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #e8e8e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ─── 전체 컨테이너 (375×812 모바일 뷰) ─── */
+.phone-frame {
+  position: relative;
+  width: 375px;
+  height: 812px;
+  background: #fff;
+  overflow: hidden;
+  border-radius: 40px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+/* ─── 배경 앱 화면 ─── */
+.bg-screen {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 상태바 */
+.bg-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px 0;
+  height: 44px;
+  flex-shrink: 0;
+}
+.bg-time { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; color: #000; }
+.bg-statusbar-right { display: flex; align-items: center; }
+
+/* 탑 네비 */
+.bg-topnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 16px;
+  height: 44px;
+  flex-shrink: 0;
+}
+.bg-profile-row { display: flex; align-items: center; gap: 8px; }
+.bg-avatar-img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.bg-username { font-size: 16px; font-weight: 800; color: #000; letter-spacing: -0.3px; }
+.bg-topnav-icons { display: flex; gap: 13px; align-items: center; }
+
+/* 스크롤 콘텐츠 */
+.bg-content {
+  flex: 1;
+  overflow: hidden;
+  padding: 8px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Activity row */
+.bg-activity-row {
+  display: flex;
+  gap: 9px;
+}
+.bg-activity-card {
+  flex: 0 0 148px;
+  border: 1px solid #efefef;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.bg-activity-card-wide {
+  flex: 1;
+  margin-right: -16px;
+  border-radius: 10px 0 0 10px;
+  border-right: none;
+}
+.bg-activity-card-wide .bg-activity-items {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 16px;
+}
+.bg-activity-card-wide .bg-activity-items::-webkit-scrollbar { display: none; }
+.bg-activity-header {
+  padding: 12px 16px 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #111;
+}
+.bg-activity-items {
+  display: flex;
+  padding: 0 12px 12px 12px;
+  gap: 0;
+}
+.bg-activity-card-wide .bg-activity-items {
+  gap: 4px;
+}
+.bg-activity-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 12px;
+  gap: 15px;
+  width: 62px;
+  height: 98px;
+  font-size: 11px;
+  color: #2a2a2a;
+  text-align: center;
+  flex-shrink: 0;
+}
+.bg-service-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* Friends card */
+.bg-friends-card {
+  border: 1px solid #efefef;
+  border-radius: 8px;
+  overflow: visible;
+}
+.bg-friends-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #000;
+}
+.bg-friends-divider { display: none; }
+.bg-friends-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 6px 16px 6px 13px;
+  justify-content: space-between;
+}
+.bg-friends-row:last-child {
+  padding-bottom: 12px;
+}
+.bg-avatars-group {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1px;
+  background: #fff;
+}
+.bg-avatars-group img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.bg-friends-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 3px;
+  width: 207px;
+  flex-shrink: 0;
+}
+.bg-friends-name { font-size: 15px; font-weight: 600; color: #111; }
+.bg-friends-sub { font-size: 13px; color: #888; }
+.bg-friends-count {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #616161;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 피드 */
+.bg-feed-item { display: flex; flex-direction: column; gap: 0; margin-top: 12px; }
+.bg-feed-item + .bg-feed-item { margin-top: 20px; }
+.bg-feed-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 8px;
+}
+.bg-feed-profile-row { display: flex; align-items: center; gap: 8px; }
+.bg-feed-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.bg-feed-name { font-size: 14px; font-weight: 600; color: #111; }
+.bg-add-btn {
+  background: none;
+  border: 1px solid #efefef;
+  border-radius: 14px;
+  padding: 4px 9px;
+  font-size: 12px;
+  color: #111;
+  cursor: pointer;
+}
+.bg-more-icon { width: 20px; height: 20px; display: block; flex-shrink: 0; }
+.bg-feed-card {
+  border-radius: 10px;
+  overflow: hidden;
+}
+.bg-unit-title {
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #111;
+  background: linear-gradient(to bottom, #f2f2f2, #fff);
+  border-radius: 10px 10px 0 0;
+}
+.bg-feed-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+  border: 1px solid #efefef;
+}
+
+/* 피드 — 본문 텍스트 (Snow Man 카드) */
+.bg-feed-body {
+  padding: 12px 16px 14px;
+  background: #fff;
+  border: 1px solid #efefef;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+}
+.bg-feed-desc {
+  font-size: 13px;
+  color: #333;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.bg-feed-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #888;
+}
+.bg-feed-meta-right { display: flex; align-items: center; gap: 4px; }
+
+/* 피드 — Hottest clips 섹션 */
+.bg-hottest-section { margin-top: 20px; }
+.bg-hottest-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 10px;
+}
+.bg-hottest-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.bg-hottest-item {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+}
+.bg-hottest-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.bg-hottest-label {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.3;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+/* 탭바 */
+.bg-tabbar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 84px;
+  background: #fff;
+  border-top: 1px solid rgba(0,0,0,0.08);
+  display: flex;
+  align-items: flex-start;
+  padding-top: 8px;
+  box-shadow: 0 -3px 5px rgba(0,0,0,0.05);
+  z-index: 1;
+}
+.bg-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 9px;
+  color: #111;
+}
+.bg-tab-active { color: #111; font-weight: 600; }
+.bg-tab-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ─── dim 레이어 (317:19316) — Level 1 ─── */
+.dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.ad-wrapper {
+  position: absolute;
+  left: 64px;
+  top: 646px;
+  width: 247px;
+  height: 66px;
+  opacity: 0;
+  z-index: 110;
+  transform-origin: center center;
+  transform: scale(0.595) translate(0, 27.7px);
+  animation: adEntrance 0.3s linear 1s forwards;
+}
+
+@keyframes adEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.595) translate(0, 27.7px);
+    animation-timing-function: ease-in-out;
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1.02) translate(0, -5px);
+    animation-timing-function: ease-out;
+  }
+  90% {
+    transform: scale(1.005) translate(0, -1px);
+    animation-timing-function: ease-out;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+/* ─── AD 메인 박스 (315:32094) ─── */
+.ad {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: visible;
+}
+
+/* ─── AD_set (315:32095) ─── */
+.ad-set {
+  position: absolute;
+  left: 0; top: 0;
+  width: 247px;
+  height: 66px;
+  overflow: hidden;
+  border-radius: 10px;
+  transition: opacity 0.3s ease;
+}
+
+/* BG 그라데이션 배경 */
+.ad-bg {
+  position: absolute;
+  left: 0; top: 0;
+  width: 247px;
+  height: 66px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e8354a 0%, #c42035 100%);
+  box-shadow: 0 4px 20px rgba(196, 32, 53, 0.4);
+}
+
+/* Body text 영역 */
+.ad-body {
+  position: absolute;
+  left: 13px; top: 10px;
+  width: 162px;
+  height: 38px;
+}
+
+/* 타이틀 — overflow 마스크 래퍼 */
+.ad-title-wrap {
+  position: absolute;
+  left: 0; top: 1px;
+  width: 162px;
+  height: 17px;
+  overflow: hidden;
+  /* 우측 20% 그라디언트 마스크 */
+  -webkit-mask-image: linear-gradient(to right, black 80%, transparent 100%);
+  mask-image: linear-gradient(to right, black 80%, transparent 100%);
+}
+
+/* 텍스트 — 나중에 marquee 애니메이션을 붙일 수 있도록 inline-block */
+.ad-title {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: -0.3px;
+  line-height: 17px;
+  animation: marquee 10s linear 1.3s infinite;
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* AD Label + Learn more */
+.ad-meta {
+  position: absolute;
+  left: 0; top: 23px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 15px;
+  white-space: nowrap;
+}
+
+.ad-label {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+
+.ad-text {
+  font-size: 11px;
+  color: rgba(255,255,255,0.7);
+  font-weight: 400;
+}
+
+.ad-divider {
+  width: 3px; height: 3px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 50%;
+}
+
+.learn-more {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+}
+
+.learn-more span {
+  font-size: 11px;
+  color: rgba(255,255,255,0.7);
+}
+
+.learn-more-arrow {
+  flex-shrink: 0;
+  width: 5px; height: 5px;
+  border-right: 1.5px solid rgba(255,255,255,0.7);
+  border-top: 1.5px solid rgba(255,255,255,0.7);
+  transform: rotate(45deg);
+  margin-left: 1px;
+}
+
+/* seek bar (315:32106) */
+.seek-bar {
+  position: absolute;
+  left: 13px;
+  bottom: 5px;
+  width: 162px;
+  height: 2px;
+}
+
+.seekbar-bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  opacity: 0.2;
+  border-radius: 1px;
+}
+
+.seekbar-play {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 0%;
+  background: white;
+  opacity: 0.8;
+  border-radius: 1px;
+  transition: width 0.1s linear;
+}
+
+/* ─── close_btn (315:32109) ─── */
+.close-btn {
+  position: absolute;
+  left: 254px;
+  top: 18px;
+  width: 30px;
+  height: 30px;
+  opacity: 1;
+  cursor: pointer;
+  z-index: 35;
+}
+
+.close-btn-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.12), 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.close-btn svg {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ─── video_set (315:32103) — Level 2 (dim보다 위, overlay보다 아래) ─── */
+.video-set {
+  position: absolute;
+  right: 7px; top: 7px;
+  width: 52px; height: 52px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  z-index: 105;
+  transition:
+    left   0.3s cubic-bezier(0.2,0,0.2,1),
+    right  0.3s cubic-bezier(0.2,0,0.2,1),
+    top    0.3s cubic-bezier(0.2,0,0.2,1),
+    width  0.3s cubic-bezier(0.2,0,0.2,1),
+    height 0.3s cubic-bezier(0.2,0,0.2,1),
+    border-radius 0.3s cubic-bezier(0.2,0,0.2,1);
+}
+
+.video-set video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+/* ─── shadow gradient (video_area2 내부) ─── */
+.video-shadow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+    rgba(0,0,0,0.6) 0%,
+    rgba(0,0,0,0) 33.929%,
+    rgba(0,0,0,0) 100%
+  );
+  transform: scaleY(-1);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* ─── 확장 시 close 버튼 — video-set 내부, 영상 우상단 기준 16px ─── */
+.video-close-btn {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 44px; height: 44px;
+  cursor: pointer;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.video-close-btn-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.10);
+}
+
+/* ─── seek bar (expanded 내부) ─── */
+.video-seekbar {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 0;
+  height: 4px;
+  opacity: 1;
+  z-index: 3;
+}
+
+.video-seekbar-bg {
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0.2;
+}
+
+.video-seekbar-play {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 0%;
+  background: white;
+  opacity: 0.8;
+  transition: width 0.1s linear;
+}
+
+/* ─── bottom_ui — Level 3, 영상 하단(100px tabbar) + 24px 위 ─── */
+.bottom-ui {
+  position: absolute;
+  left: 32px;
+  right: 26px;
+  bottom: 124px;
+  z-index: 120;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.bottom-ui.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.bottom-ui-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-avatar {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: #888;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.profile-avatar img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+.profile-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.2px;
+  text-shadow: 0 0 0.5px rgba(0,0,0,0.5);
+  white-space: nowrap;
+}
+
+.profile-dot {
+  width: 3px; height: 3px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 50%;
+}
+
+.ad-label-sm {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0.6;
+}
+
+
+.ad-text-sm {
+  font-size: 13px;
+  color: #fff;
+}
+
+.info-text {
+  font-size: 14px;
+  color: #fff;
+  font-weight: 400;
+  text-shadow: 0 0 1px rgba(0,0,0,0.25);
+  line-height: 1.4;
+  width: 264px;
+}
+
+.cta-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #eb364b;
+  border-radius: 10px;
+  padding: 12px 16px;
+  height: 42px;
+  width: 264px;
+  margin-top: 79px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.bottom-ui-info .cta-btn {
+  margin-top: 10px;
+}
+
+.cta-btn-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.35px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.cta-arrow {
+  width: 11px; height: 20px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.cta-arrow::after {
+  content: '';
+  display: block;
+  width: 7px; height: 7px;
+  border-right: 2px solid #fff;
+  border-top: 2px solid #fff;
+  transform: rotate(45deg) translate(-2px, 2px);
+}
+
+.sound-btn {
+  flex-shrink: 0;
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  align-self: flex-end;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+}
+
+.sound-btn.visible { opacity: 1; }
+
+/* ─── 닫기 진행 중 — adWrapper 애니메이션·표시 완전 억제 ─── */
+.is-closing .ad-wrapper {
+  animation: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
