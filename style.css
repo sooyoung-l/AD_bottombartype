@@ -56,72 +56,112 @@ body {
 .bg-username { font-size: 16px; font-weight: 800; color: #000; letter-spacing: -0.3px; }
 .bg-topnav-icons { display: flex; gap: 13px; align-items: center; }
 
-/* 스크롤 콘텐츠 */
-.bg-content {
-  flex: 1;
-  overflow: hidden;
-  padding: 8px 16px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-/* Activity row */
-.bg-activity-row {
-  display: flex;
+/* ─── 상단 통합 가로 스크롤 ─── */
+.top-horizontal-container {
+  display: flex !important;
+  flex-wrap: nowrap;
   gap: 9px;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 8px 16px 8px 16px;
+  background: #fff;
+  flex-shrink: 0;
+  width: 100%;
+  box-sizing: border-box;
 }
-.bg-activity-card {
-  flex: 0 0 148px;
+.top-horizontal-container::-webkit-scrollbar { display: none; }
+
+/* 카드 공통 */
+.top-card {
+  flex: 0 0 auto;
+  background: #fff;
   border: 1px solid #efefef;
   border-radius: 10px;
   overflow: hidden;
+  width: 148px;
 }
-.bg-activity-card-wide {
-  flex: 1;
-  margin-right: -16px;
-  border-radius: 10px 0 0 10px;
-  border-right: none;
+.top-card-services {
+  width: 326px;
 }
-.bg-activity-card-wide .bg-activity-items {
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-  padding-right: 16px;
+
+.top-card-services .top-card-items {
+  padding: 0 8px 12px;
+  justify-content: flex-start;
 }
-.bg-activity-card-wide .bg-activity-items::-webkit-scrollbar { display: none; }
-.bg-activity-header {
-  padding: 12px 16px 8px;
+.top-card-new {
+  width: 148px;
+  overflow: visible;
+}
+.top-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 12px 0 12px;
   font-size: 14px;
   font-weight: 700;
   color: #111;
 }
-.bg-activity-items {
+.top-card-items {
   display: flex;
-  padding: 0 12px 12px 12px;
-  gap: 0;
+  justify-content: space-evenly;
+  padding: 0 0 12px 0;
 }
-.bg-activity-card-wide .bg-activity-items {
-  gap: 4px;
-}
-.bg-activity-item {
+.top-card-item {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding-top: 12px;
-  gap: 15px;
+  padding-top: 10px;
+  gap: 8px;
   width: 62px;
-  height: 98px;
+  min-width: 62px;
+  flex: 0 0 62px;
   font-size: 11px;
   color: #2a2a2a;
   text-align: center;
-  flex-shrink: 0;
 }
 .bg-service-icon {
   width: 36px; height: 36px;
   border-radius: 10px;
   object-fit: cover;
+}
+
+/* New 카드 아이템 */
+.birthday-user {
+  width: 62px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
+  gap: 6px;
+}
+.hat-overlay {
+  position: absolute !important;
+  top: -6px !important;
+  right: -2px !important;
+  width: 24px !important;
+  height: auto !important;
+  z-index: 999 !important;
+  pointer-events: none;
+}
+.new-label {
+  font-size: 11px;
+  color: #2a2a2a;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* 스크롤 콘텐츠 */
+.bg-content {
+  flex: 1;
+  overflow: hidden;
+  padding: 0 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 /* Friends card */
@@ -616,7 +656,7 @@ body {
   left: 0; right: 0;
   bottom: 0;
   height: 4px;
-  opacity: 1;
+  opacity: 0;
   z-index: 3;
 }
 
@@ -641,7 +681,7 @@ body {
   position: absolute;
   left: 32px;
   right: 26px;
-  bottom: 124px;
+  bottom: 120px;
   z-index: 120;
   opacity: 0;
   pointer-events: none;
@@ -734,7 +774,7 @@ body {
 }
 
 .bottom-ui-info .cta-btn {
-  margin-top: 10px;
+  margin-top: 4px;
 }
 
 .cta-btn-text {
